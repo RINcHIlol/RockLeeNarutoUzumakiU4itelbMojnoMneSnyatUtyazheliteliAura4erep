@@ -1,0 +1,64 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="AvaloniaApplication1.MainWindow"
+        x:CompileBindings="False"
+        Title="ООО Книжный клуб">
+
+    <Grid RowDefinitions="*, *, *, *, *" 
+          ColumnDefinitions="*, *, *, *, *" 
+          ShowGridLines="True">
+
+        <TextBlock Grid.Row="0"
+                   Grid.Column="2"
+                   Text="Каталог"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Center">
+        </TextBlock>
+
+        <ListBox Grid.Row="1" 
+                 Grid.Column="1" 
+                 Grid.ColumnSpan="3" 
+                 Grid.RowSpan="3"
+                 Name="ListBoxProduct">
+            <ListBox.ItemTemplate>
+				<DataTemplate>
+                    <Grid RowDefinitions="*, *, *, *" ColumnDefinitions="*, *" ShowGridLines="True">
+                     
+                        <TextBlock Grid.Row="3" Text="{Binding NameProduct}"></TextBlock>  
+                        
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding ImageProduct}"></TextBlock>
+                        
+                        <TextBlock Grid.Row="2" Text="{Binding DescriptionProduct}"></TextBlock>
+                       
+                       
+                        <TextBlock Grid.Row="1" Text="{Binding CostProduct}"></TextBlock>
+                        
+                        <Grid.ContextMenu>  
+                            <ContextMenu Name="ContextMenuName">  
+                                <MenuItem Name ="MenuItem_Click" Header="Добавить к заказу" PointerPressed="MenuItem_Click_PointerPressed"/>  
+                            </ContextMenu>  
+                        </Grid.ContextMenu>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <Button Grid.Row="5" 
+                Grid.Column="2" 
+                VerticalAlignment="Center" 
+                Click="ButtonOrder_Click"
+                IsVisible="False"
+                Name="ButtonOrder"
+                HorizontalAlignment="Center">Сформировать заказ</Button>
+
+        <Button Grid.Column="5" 
+                VerticalAlignment="Center" 
+                HorizontalAlignment="Center"
+                Click="ButtonAuthorization_Click"
+                Name="ButtonAuthorization">Авторизоваться</Button>
+
+    </Grid>
+</Window>
